@@ -5,12 +5,13 @@ from typing import List
 
 from . import models, schemas
 from .database import engine, get_db
-
+from prometheus_fastapi_instrumentator import Instrumentator
 # Create tables on startup
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Task Manager API")
 
+Instrumentator().instrument(app).expose(app)
 
 @app.get("/health")
 def health_check(db: Session = Depends(get_db)):
